@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Assignment Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;  /* Solid light gray background */
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2em;
+            background: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid #e0e0e0;
+        }
+
+        /* Dashboard selector */
+        .dashboard-selector {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .dashboard-selector h2 {
+            color: #2c3e50;
+            font-size: 2em;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Dashboard cards */
+        .dashboard-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            width: 350px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #e0e0e0;
+            text-align: left;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-color: #3498db;
+        }
+
+        .card-icon {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-card h3 {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .dashboard-card p {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .feature-list li {
+            margin-bottom: 10px;
+            color: #555;
+            font-size: 1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature-list li i {
+            font-size: 1.2em;
+            color: #3498db;
+        }
+
+        .card-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-align: center;
+            border: none;
+        }
+
+        .student-btn {
+            background: #3498db;
+        }
+
+        .student-btn:hover {
+            background: #2980b9;
+        }
+
+        .instructor-btn {
+            background: #2ecc71;
+        }
+
+        .instructor-btn:hover {
+            background: #27ae60;
+        }
+
+        /* Features section */
+        .features-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 1px solid #e0e0e0;
+        }
+
+        .features-section h2 {
+            color: #2c3e50;
+            font-size: 2em;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .features-section h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #3498db;
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-item {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #e0e0e0;
+        }
+
+        .feature-item:hover {
+            background: white;
+            border-color: #3498db;
+        }
+
+        .feature-emoji {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+        }
+
+        .feature-item h3 {
+            color: #2c3e50;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .feature-item p {
+            color: #7f8c8d;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        /* Status bar */
+        .status-bar {
+            background: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 40px auto 0;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .status-bar span {
+            color: #7f8c8d;
+            font-size: 1em;
+            margin: 0 10px;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #2ecc71;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px 0;
+            color: #95a5a6;
+            font-size: 0.9em;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .footer span {
+            margin: 0 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2em;
+            }
+
+            .dashboard-card {
+                width: 100%;
+                max-width: 400px;
+            }
+
+            .button-group {
+                gap: 20px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .status-bar span {
+                display: block;
+                margin: 8px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📚 Intelligent Assignment Platform</h1>
+            <div class="subtitle">
+                <span>AI-Powered Learning Assistant</span>
+            </div>
+        </div>
+
+        <!-- Dashboard Selection -->
+        <div class="dashboard-selector">
+            <h2>Choose Your Dashboard</h2>
+            
+            <div class="button-group">
+                <!-- Student Dashboard Card -->
+                <div class="dashboard-card">
+                    <div class="card-icon">👨‍🎓</div>
+                    <h3>Student Dashboard</h3>
+                    <p>Submit assignments and get instant AI feedback</p>
+                    <ul class="feature-list">
+                        <li><i>📝</i> Submit text or PDF files</li>
+                        <li><i>🤖</i> Instant AI evaluation</li>
+                        <li><i>⚠️</i> Plagiarism detection</li>
+                        <li><i>💡</i> Detailed feedback</li>
+                        <li><i>📊</i> Score analysis</li>
+                    </ul>
+                    <a href="student.html" class="card-btn student-btn">
+                        Go to Student Dashboard →
+                    </a>
+                </div>
+
+                <!-- Instructor Dashboard Card -->
+                <div class="dashboard-card">
+                    <div class="card-icon">👨‍🏫</div>
+                    <h3>Instructor Dashboard</h3>
+                    <p>Create assignments and review submissions</p>
+                    <ul class="feature-list">
+                        <li><i>📌</i> Create assignments</li>
+                        <li><i>👥</i> View all submissions</li>
+                        <li><i>🤖</i> Review AI feedback</li>
+                        <li><i>⚠️</i> Monitor plagiarism</li>
+                        <li><i>📈</i> Track performance</li>
+                    </ul>
+                    <a href="instructor.html" class="card-btn instructor-btn">
+                        Go to Instructor Dashboard →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-section">
+            <h2>Platform Features</h2>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-emoji">📝</div>
+                    <h3>Assignment Submission</h3>
+                    <p>Submit text directly or upload PDF files</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-emoji">🤖</div>
+                    <h3>AI Evaluation</h3>
+                    <p>Advanced AI algorithms analyze submissions</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-emoji">⚠️</div>
+                    <h3>Plagiarism Detection</h3>
+                    <p>TF-IDF and cosine similarity analysis</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-emoji">💡</div>
+                    <h3>Smart Feedback</h3>
+                    <p>Detailed feedback on content and structure</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-emoji">📊</div>
+                    <h3>Performance Scoring</h3>
+                    <p>Automated scoring based on criteria</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-emoji">📁</div>
+                    <h3>File Support</h3>
+                    <p>Upload PDF and text files</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Status -->
+        <div style="text-align: center;">
+            <div class="status-bar">
+                <span><span class="status-dot"></span> Backend Connected</span>
+                <span>🤖 AI Engine Active</span>
+                <span>📊 System Online</span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Made with ❤️ for Education | © 2026 Intelligent Assignment Platform</p>
+            <p style="margin-top: 10px;">
+                <span>📚</span> <span>✏️</span> <span>📝</span> <span>🎓</span>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Check backend connection
+        async function checkBackend() {
+            try {
+                const response = await fetch('http://localhost:5000/api/health');
+                if (response.ok) {
+                    console.log('✅ Backend connected');
+                } else {
+                    console.log('⚠️ Backend disconnected');
+                }
+            } catch (error) {
+                console.log('⚠️ Backend not connected');
+            }
+        }
+
+        // Check backend on load
+        checkBackend();
+    </script>
+</body>
+</html>
