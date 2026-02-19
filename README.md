@@ -40,3 +40,4 @@ student.html – student view: submit assignments, view past submissions with st
 instructor.html – instructor view: create assignments, filter and inspect submissions.
 
 in this project i used simple use case by using a single name of teacher and student we can add more.It's just a sample.
+vercel link---https://assignment-platform11-lxlf2tx1d-sutrave-pranathis-projects.vercel.app/
